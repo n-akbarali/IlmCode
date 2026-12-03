@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IlmCode &amp; Lingua Pro — Online Learning Platform</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236366F1'/%3E%3Cpath d='M22 22L12 32L22 42M42 22L52 32L42 42M35 18L29 46' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand" id="brandHome">
+        <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="brand-name">IlmCode &amp; <span>Lingua Pro</span></div>
+      </div>
+
+      <nav class="nav-links" aria-label="Asosiy navigatsiya">
+        <button class="nav-link active" data-nav="overview"><i class="fa-solid fa-house"></i> Bosh sahifa</button>
+        <button class="nav-link" data-nav="it"><i class="fa-solid fa-code"></i> IT Kurslari</button>
+        <button class="nav-link" data-nav="lang"><i class="fa-solid fa-language"></i> Xorijiy Tillar</button>
+        <button class="nav-link" data-nav="lessons"><i class="fa-solid fa-book-open"></i> Darsxona</button>
+        <button class="nav-link" data-nav="instructors"><i class="fa-solid fa-chalkboard-user"></i> Ustozlar</button>
+        <button class="nav-link" data-nav="progress"><i class="fa-solid fa-chart-line"></i> Progressim</button>
+      </nav>
+
+      <div class="nav-right">
+        <div class="accent-picker" title="Color-Hunter Accent">
+          <button class="accent-swatch swatch-indigo active" data-accent-pick="indigo" title="Electric Indigo"></button>
+          <button class="accent-swatch swatch-emerald" data-accent-pick="emerald" title="Cyber Emerald"></button>
+          <button class="accent-swatch swatch-gold" data-accent-pick="gold" title="Royal Amber Gold"></button>
+          <button class="accent-swatch swatch-cyan" data-accent-pick="cyan" title="Neon Cyan"></button>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" title="Obsidian / Alabaster rejim">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button class="btn btn-secondary" data-mob="overview"><i class="fa-solid fa-house"></i> Bosh sahifa</button>
+    <button class="btn btn-secondary" data-mob="it"><i class="fa-solid fa-code"></i> IT Kurslari (5)</button>
+    <button class="btn btn-secondary" data-mob="lang"><i class="fa-solid fa-language"></i> Xorijiy Tillar (4)</button>
+    <button class="btn btn-secondary" data-mob="lessons"><i class="fa-solid fa-book-open"></i> Darsxona</button>
+    <button class="btn btn-secondary" data-mob="instructors"><i class="fa-solid fa-chalkboard-user"></i> Ustozlar</button>
+    <button class="btn btn-secondary" data-mob="progress"><i class="fa-solid fa-chart-line"></i> Progressim</button>
+  </div>
+
+  <main class="container">
+    <section class="view-section active" id="view-overview">
+      <div class="hero">
+        <div>
+          <span class="badge badge-accent"><i class="fa-solid fa-award"></i> IT &amp; Poliglot Akademiyasi • 9 Kurs • 90 Dars</span>
+          <h1>Xush kelibsiz, <span id="heroName">Akbarali Ne'matov</span>!</h1>
+          <p>Dasturlash tillari (JavaScript 1–20, HTML5, CSS3, Python, React) hamda xalqaro xorijiy tillar (Ingliz, Rus, Nemis, Fransuz) bo'yicha to'liq o'zbek tilidagi interaktiv ta'lim platformasi.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="resumeBtn"><i class="fa-solid fa-play"></i> Oxirgi darsni davom ettirish</button>
+            <button class="btn btn-secondary" id="goProgressBtn"><i class="fa-solid fa-chart-pie"></i> Progressim</button>
+          </div>
+          <div class="hero-kpis">
+            <div class="hero-kpi"><strong id="heroDone">0 / 90</strong><span>Yakunlangan dars</span></div>
+            <div class="hero-kpi"><strong id="heroXp">0 XP</strong><span>Umumiy XP</span></div>
+            <div class="hero-kpi"><strong id="heroRank">Junior</strong><span>Joriy daraja</span></div>
+          </div>
+        </div>
+
+        <div class="ring-wrap">
+          <svg class="svg-ring" viewBox="0 0 180 180">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent)" />
+                <stop offset="100%" stop-color="var(--accent-2)" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="90" cy="90" r="76" />
+            <circle class="ring-val" id="heroRing" cx="90" cy="90" r="76" stroke-dasharray="477.5" stroke-dashoffset="477.5" />
+          </svg>
+          <div class="ring-text">
+            <strong id="heroPct">0%</strong>
+            <span>Umumiy progress</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="cat-tabs">
+          <button class="cat-tab active" data-cat="all">Barchasi (9)</button>
+          <button class="cat-tab" data-cat="it">IT Tillari (5)</button>
+          <button class="cat-tab" data-cat="lang">Xorijiy Tillar (4)</button>
+        </div>
+        <div class="filter-controls">
+          <input type="text" class="control-input" id="courseSearch" placeholder="Kurs qidirish..." />
+          <select class="control-input" id="levelFilter">
+            <option value="all">Barcha darajalar</option>
+            <option value="Boshlang'ich">Boshlang'ich</option>
+            <option value="O'rta">O'rta</option>
+            <option value="Yuqori">Yuqori</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid"></div>
+    </section>
+
+    <section class="view-section" id="view-lessons">
+      <div class="lms-grid">
+        <aside class="syllabus">
+          <div class="syllabus-head">
+            <select class="control-input syllabus-select" id="courseSelect"></select>
+            <input type="text" class="control-input syllabus-search" id="syllabusSearch" placeholder="Darsni filtrlash..." />
+          </div>
+          <div class="lesson-list" id="lessonList"></div>
+        </aside>
+        <article class="lesson-viewer" id="lessonViewer"></article>
+      </div>
+    </section>
+
+    <section class="view-section" id="view-instructors">
+      <div class="section-head">
+        <div>
+          <h2>Senior Ustozlar Jamoasi</h2>
+          <p>3 nafar Senior IT muhandisi va 3 nafar Xalqaro til filologi bilan amaliy o'rganing</p>
+        </div>
+      </div>
+      <div class="instructors-grid" id="instructorsGrid"></div>
+    </section>
+
+    <section class="view-section" id="view-progress">
+      <div class="section-head">
+        <div>
+          <h2>Talaba Progressi va Analitika</h2>
+          <p>9 ta kurs bo'yicha o'zlashtirish ko'rsatkichlari, yutuqlar va profil boshqaruvi</p>
+        </div>
+        <button class="btn btn-danger" id="resetModalBtn"><i class="fa-solid fa-rotate-left"></i> Progressni tozalash</button>
+      </div>
+
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="progress-split">
+        <div class="card">
+          <h3 class="card-title"><i class="fa-solid fa-layer-group accent-icon"></i> Yo'nalishlar taqqoslanishi</h3>
+          <div id="catComparison" class="cat-comparison"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><i class="fa-solid fa-user-pen accent-icon"></i> Talaba profilini tahrirlash</h3>
+          <form id="profileForm" novalidate>
+            <div class="form-group">
+              <label for="profName">Ism va familiya</label>
+              <input class="form-input" type="text" id="profName" placeholder="Akbarali Ne'matov" />
+            </div>
+            <div class="form-group">
+              <label for="profEmail">Email manzil</label>
+              <input class="form-input" type="email" id="profEmail" placeholder="akbarali@ilmcode.uz" />
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Saqlash</button>
+            <div class="form-msg" id="profileMsg"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card card-mb">
+        <h3 class="card-title card-title-lg"><i class="fa-solid fa-bars-progress accent-icon"></i> Barcha 9 kurs bo'yicha progress</h3>
+        <div id="courseBars" class="course-bars-grid"></div>
+      </div>
+
+      <div class="card card-mb">
+        <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left accent-icon"></i> So'nggi faoliyat</h3>
+        <div id="activityLog" class="activity-log"></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Yutuq Nishonlari (Badges)</h2>
+          <p>Darslar va XP to'plaganingiz sari maxsus nishonlar avtomatik ochiladi</p>
+        </div>
+      </div>
+      <div class="badges-grid" id="badgesGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="brand footer-brand">
+          <div class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="brand-name">IlmCode &amp; <span>Lingua Pro</span></div>
+        </div>
+        <p class="footer-desc">O'zbek tilidagi zamonaviy IT va xorijiy tillar ta'lim platformasi. 9 ta to'liq kurs, 90 ta amaliy dars, jonli kod maydonchasi va interaktiv flashcardlar.</p>
+      </div>
+      <div class="footer-col">
+        <h4>IT Kurslari</h4>
+        <ul>
+          <li><button data-foot-course="js">JavaScript (1–20)</button></li>
+          <li><button data-foot-course="html">HTML5 To'liq</button></li>
+          <li><button data-foot-course="css">CSS3 &amp; Dizayn</button></li>
+          <li><button data-foot-course="python">Python Asoslari</button></li>
+          <li><button data-foot-course="react">React JS</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Xorijiy Tillar</h4>
+        <ul>
+          <li><button data-foot-course="en">Ingliz tili (English)</button></li>
+          <li><button data-foot-course="ru">Rus tili (Русский)</button></li>
+          <li><button data-foot-course="de">Nemis tili (Deutsch)</button></li>
+          <li><button data-foot-course="fr">Fransuz tili (Français)</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Tezkor Havolalar</h4>
+        <ul>
+          <li><button data-foot-nav="overview">Bosh sahifa</button></li>
+          <li><button data-foot-nav="lessons">Darsxona</button></li>
+          <li><button data-foot-nav="instructors">Senior Ustozlar</button></li>
+          <li><button data-foot-nav="progress">Talaba Progressi</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Aloqa va Yangiliklar</h4>
+        <p class="footer-contact"><i class="fa-solid fa-location-dot accent-icon"></i> Samarqand, O'zbekiston<br><i class="fa-solid fa-envelope accent-icon"></i> hello@ilmcode.uz</p>
+        <form id="newsletterForm" class="newsletter-form" novalidate>
+          <input type="email" id="newsEmail" class="control-input newsletter-input" placeholder="Emailingiz..." />
+          <button type="submit" class="btn btn-primary newsletter-btn"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+        <div id="newsMsg" class="newsletter-msg"></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 IlmCode &amp; Lingua Pro. Barcha huquqlar himoyalangan.</span>
+      <span>Pure HTML5 • CSS3 • Vanilla JavaScript (Lessons 1–20)</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check accent-icon"></i>
+    <span id="toastText">Xabar</span>
+    <button class="toast-close" id="toastClose" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
